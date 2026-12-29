@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and adjust for your AWS environment.
+aws_region                 = "eu-north-1"
+bucket_prefix              = "secure-vault-"
+allow_force_destroy        = false
+object_lock_mode           = "GOVERNANCE"
+object_lock_retention_days = 30
+noncurrent_expiration_days = 365
+
+# Restrict role assumption to specific workload or operator IAM ARNs:
+# writer_trusted_principal_arns = ["arn:aws:iam::111122223333:role/backup-host-role"]
+# reader_trusted_principal_arns = ["arn:aws:iam::111122223333:role/dr-operator-role"]
